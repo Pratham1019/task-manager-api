@@ -1,0 +1,20 @@
+info:
+  name: Mark Task Completed
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: http://localhost:8080/tasks/{{taskId}}/complete
+  auth: inherit
+
+runtime:
+  variables:
+    - name: taskId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -51,6 +51,7 @@ public class TaskHttpHandler implements HttpHandler {
         } catch (NumberFormatException e) {
             response = HttpResponse.badRequest("Invalid ID format");
         } catch (Exception e) {
+            e.printStackTrace();
             response = HttpResponse.internalServerError("Unexpected error");
         }
 

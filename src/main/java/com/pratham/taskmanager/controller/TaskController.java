@@ -1,7 +1,6 @@
 package com.pratham.taskmanager.controller;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonSyntaxException;
+import com.google.gson.*;
 import com.pratham.taskmanager.dto.CreateTaskRequest;
 import com.pratham.taskmanager.exception.InvalidTaskException;
 import com.pratham.taskmanager.exception.TaskNotFoundException;
@@ -9,11 +8,15 @@ import com.pratham.taskmanager.http.HttpResponse;
 import com.pratham.taskmanager.model.Task;
 import com.pratham.taskmanager.service.TaskService;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class TaskController {
     private final TaskService taskService;
-    private static final Gson gson = new Gson();
+    private static final Gson gson = new GsonBuilder()
+            // What happened here ?? TODO: Understand GsonBuilder and registerTypeAdapter
+            .registerTypeAdapter(LocalDateTime.class, (JsonSerializer<LocalDateTime>) (src, typeOfSrc, context) -> new JsonPrimitive(src.toString()))
+            .create();
 
     public TaskController(TaskService taskService) {
         this.taskService = taskService;
@@ -39,6 +42,7 @@ public class TaskController {
             return HttpResponse.badRequest("Malformed JSON");
 
         } catch (Exception e) {
+            e.printStackTrace();
             return HttpResponse.internalServerError("Unexpected error");
         }
     }
